@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Markup</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-file">
+        <span id="file-name"></span>
+        <span id="file-folder"></span>
+      </div>
+      <button id="open" type="button" title="Abrir otro archivo (Ctrl+O)">Abrir</button>
+    </header>
+    <p id="notice" role="alert" hidden></p>
+    <main id="scroller" tabindex="-1">
+      <article id="document" hidden></article>
+      <section id="empty" hidden>
+        <h1>Abrí un archivo Markdown</h1>
+        <p>Arrastralo hasta esta ventana o buscalo con <kbd>Ctrl</kbd> + <kbd>O</kbd>.</p>
+      </section>
+    </main>
+  </body>
+</html>
