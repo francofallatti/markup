@@ -6,7 +6,7 @@ Visor y editor rápido de Markdown para Windows, hecho con Rust y [Tauri](https:
 
 - [x] Abrir y ver archivos: tablas, checklists, imágenes, notas al pie y código coloreado
 - [x] Editar y guardar
-- [ ] Abrir con doble clic (instalador)
+- [x] Abrir con doble clic (instalador)
 - [ ] Mejorar el tiempo de arranque
 
 ## Atajos
@@ -28,11 +28,16 @@ npm install
 npm run tauri dev
 ```
 
-Para probar y compilar:
+Para probar y crear el instalador:
 
 ```powershell
 cargo test --manifest-path src-tauri/Cargo.toml
-npm run tauri build -- --no-bundle
+npm run tauri build
 ```
 
-El ejecutable queda en `src-tauri/target/release/markup.exe`.
+El instalador queda en `src-tauri/target/release/bundle/nsis/`.
+
+## Abrir los `.md` con doble clic
+
+1. Instalá Markup.
+2. Hacé doble clic en un `.md`. Si Windows pregunta con qué abrirlo, elegí **Markup** y **Siempre**.
