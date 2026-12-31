@@ -84,7 +84,11 @@ body {
   color: var(--muted);
 }
 
-.bar button {
+#unsaved {
+  color: var(--warning);
+}
+
+button {
   padding: 0.3rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -93,7 +97,7 @@ body {
   font: inherit;
 }
 
-.bar button:hover {
+button:hover {
   border-color: var(--accent);
 }
 
@@ -109,6 +113,46 @@ body {
   max-width: 30rem;
   margin: 22vh auto 0;
   padding: 0 1.5rem;
+}
+
+#editor {
+  flex: 1;
+  min-height: 0;
+}
+
+#question {
+  max-width: 26rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 0.9375rem/1.5 var(--ui);
+}
+
+#question::backdrop {
+  background: rgb(10 20 22 / 45%);
+}
+
+#question h2 {
+  margin: 0 0 0.5rem;
+  font: 600 1.125rem/1.35 var(--ui);
+}
+
+#question p {
+  margin: 0 0 1.5rem;
+}
+
+#question-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+#question-actions button:first-child {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
 }
 
 /* Documento */

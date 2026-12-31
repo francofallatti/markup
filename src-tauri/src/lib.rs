@@ -3,15 +3,36 @@ mod markdown;
 
 use std::path::{Path, PathBuf};
 
-use document::{Document, DocumentError, LinkTarget};
+use document::{Document, DocumentError, Format, LinkTarget};
 use tauri::{AppHandle, Manager};
 use tauri_plugin_dialog::DialogExt;
 use tauri_plugin_opener::OpenerExt;
 
 /// Lee y convierte un archivo, habilitando en la ventana solo las imágenes que usa.
 fn load(app: &AppHandle, path: &Path) -> Result<Document, DocumentError> {
+    Document::load(path, allow_image(app))
+}
+
+fn allow_image(app: &AppHandle) -> impl Fn(&Path) -> bool + Send + Sync + 'static {
     let scope = app.asset_protocol_scope();
-    Document::load(path, move |image| scope.allow_file(image).is_ok())
+    move |image| scope.allow_file(image).is_ok()
+}
+
+/// Convierte lo que hay en el editor, sin guardarlo.
+#[tauri::command(async)]
+fn render_document(app: AppHandle, path: PathBuf, source: String) -> String {
+    document::render(&path, &source, allow_image(&app))
+}
+
+/// Devuelve la nueva versión, o `null` si otro programa cambió el archivo.
+#[tauri::command(async)]
+fn save_document(
+    path: PathBuf,
+    source: String,
+    format: Format,
+    expected: Option<String>,
+) -> Result<Option<String>, DocumentError> {
+    document::save(&path, &source, format, expected.as_deref())
 }
 
 /// El archivo con el que Windows abrió la app, si hubo uno.
@@ -65,7 +86,9 @@ pub fn run() -> tauri::Result<()> {
             initial_document,
             open_document,
             pick_document,
-            follow_link
+            follow_link,
+            render_document,
+            save_document
         ])
         .run(tauri::generate_context!())
 }

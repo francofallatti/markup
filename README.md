@@ -1,13 +1,23 @@
 # markup
 
-Visor rápido de Markdown para Windows, hecho con Rust y [Tauri](https://v2.tauri.app/).
+Visor y editor rápido de Markdown para Windows, hecho con Rust y [Tauri](https://v2.tauri.app/).
 
 ## Estado
 
 - [x] Abrir y ver archivos: tablas, checklists, imágenes, notas al pie y código coloreado
-- [ ] Editar y guardar
+- [x] Editar y guardar
 - [ ] Abrir con doble clic (instalador)
 - [ ] Mejorar el tiempo de arranque
+
+## Atajos
+
+| Atajo | Acción |
+|:--|:--|
+| `Ctrl+O` | Abrir otro archivo |
+| `Ctrl+E` | Cambiar entre ver y editar |
+| `Ctrl+S` | Guardar |
+| `Ctrl+F` | Buscar |
+| `F5` | Recargar desde el disco |
 
 ## Desarrollo
 

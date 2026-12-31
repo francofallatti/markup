@@ -13,7 +13,10 @@
       <div class="bar-file">
         <span id="file-name"></span>
         <span id="file-folder"></span>
+        <span id="unsaved" hidden>Sin guardar</span>
       </div>
+      <button id="save" type="button" title="Guardar los cambios (Ctrl+S)" hidden>Guardar</button>
+      <button id="mode" type="button" title="Cambiar entre ver y editar (Ctrl+E)" hidden>Editar</button>
       <button id="open" type="button" title="Abrir otro archivo (Ctrl+O)">Abrir</button>
     </header>
     <p id="notice" role="alert" hidden></p>
@@ -24,5 +27,13 @@
         <p>Arrastralo hasta esta ventana o buscalo con <kbd>Ctrl</kbd> + <kbd>O</kbd>.</p>
       </section>
     </main>
+    <div id="editor" hidden></div>
+    <dialog id="question" aria-labelledby="question-title">
+      <form method="dialog">
+        <h2 id="question-title"></h2>
+        <p id="question-detail"></p>
+        <div id="question-actions"></div>
+      </form>
+    </dialog>
   </body>
 </html>
